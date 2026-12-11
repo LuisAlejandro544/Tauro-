@@ -1,0 +1,12 @@
+# Dependencias para Fase 0 y Fase 1 de Tauro (licencias permisivas: Apache-2.0 / MIT / BSD)
+# Pensado para instalarse rápido en Kaggle Notebooks sin compilación pesada.
+
+torch>=2.3.0
+torch>=2.3.0
+tokenizers>=0.20.0
+datasets>=3.0.0
+huggingface_hub>=0.25.0
+pyyaml>=6.0.1
+numpy>=1.26.0
+tqdm>=4.66.0
+safetensors>=0.4.5

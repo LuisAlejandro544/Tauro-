@@ -1,0 +1,17 @@
+# Configuración del tokenizador nativo en español para Tauro
+# Propósito: Mantener un vocabulario compacto (~16k tokens) dedicado al español,
+# emojis y etiquetas de chat/razonamiento, reduciendo el peso del modelo en móvil.
+
+vocab_size: 16384
+min_frequency: 2
+model_type: "byte_level_bpe"
+
+special_tokens:
+  - "<|endoftext|>"
+  - "<|pad|>"
+  - "<|system|>"
+  - "<|user|>"
+  - "<|assistant|>"
+  - "<|image|>"
+  - "<think>"
+  - "</think>"

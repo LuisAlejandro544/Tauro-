@@ -1,0 +1,23 @@
+# Configuración de entrenamiento Fase 1 (Español natural) para Kaggle T4 / P100
+# Propósito: Hiperparámetros seguros para sesiones de hasta 12h con guardado periódico
+# y reanudación automática sin perder progreso.
+
+seed: 42
+precision: "fp16"               # T4 usa fp16 con GradScaler (no soporta bf16 nativo rápido)
+
+seq_len: 1024                   # Ventana inicial eficiente para T4 (escalable a 2048 después)
+micro_batch_size: 8
+grad_accum_steps: 8             # Batch efectivo = 64 secuencias (~65,536 tokens por paso)
+
+max_steps: 6000
+warmup_steps: 300
+learning_rate: 4.0e-4
+min_lr: 4.0e-5
+weight_decay: 0.1
+grad_clip: 1.0
+
+eval_interval: 250
+eval_batches: 20
+log_interval: 25
+save_interval: 500
+keep_last_checkpoints: 3        # Evita llenar el disco de Kaggle (/kaggle/working ~20 GB)

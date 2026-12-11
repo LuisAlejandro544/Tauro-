@@ -1,0 +1,47 @@
+# Configuración de mezcla de datasets para Fase 1 de Tauro (100% Español)
+# Propósito: Definir fuentes, proporciones exactas (45% / 35% / 20%) y límites
+# de streaming para construir un corpus natural, gramatical y libre de tono robótico.
+
+seed: 42
+
+# Presupuesto por defecto en caracteres para una primera corrida en Kaggle (~300 MB de texto limpio).
+# Puedes subir target_total_chars a 1_000_000_000 (1 GB) o más cuando escales el entrenamiento.
+target_total_chars: 300000000
+tokenizer_sample_chars: 80000000
+val_ratio: 0.02
+
+sources:
+  dialogue_opensubtitles:
+    weight: 0.45
+    description: "Diálogo real y coloquial en español (OpenSubtitles)"
+    urls:
+      - "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2024/mono/es.txt.gz"
+      - "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/mono/es.txt.gz"
+    lines_per_block: 14
+    min_line_chars: 2
+    max_line_chars: 240
+
+  clean_web_spanish:
+    weight: 0.35
+    description: "Español limpio general (HuggingFaceFW/fineweb-2 spa_Latn)"
+    hf_dataset: "HuggingFaceFW/fineweb-2"
+    hf_config: "spa_Latn"
+    hf_split: "train"
+    text_field: "text"
+    min_doc_chars: 200
+    max_doc_chars: 12000
+
+  filtered_conversations:
+    weight: 0.20
+    description: "Conversaciones filtradas anti-robóticas (OASST2 ES + WildChat ES)"
+    subsources:
+      oasst2:
+        share: 0.50
+        hf_dataset: "OpenAssistant/oasst2"
+        hf_split: "train"
+        lang_code: "es"
+      wildchat:
+        share: 0.50
+        hf_dataset: "allenai/WildChat-1M"
+        hf_split: "train"
+        language_name: "Spanish"
